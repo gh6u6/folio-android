@@ -25,6 +25,9 @@ jobs:
             unzip -q -o folio-android.zip -x ".github/*"
           fi
 
+      - name: Fetch index.html from the site and inject window.FOLIO_API
+        run: bash scripts/prepare-index.sh
+
       - name: Set up JDK 17
         uses: actions/setup-java@v6
         with:
